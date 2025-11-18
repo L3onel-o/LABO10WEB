@@ -17,6 +17,99 @@
   font-size: 2rem;
 }
 
+/* Estilos de búsqueda */
+.search-container {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 3rem;
+  padding: 2rem;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-container h3 {
+  color: #333;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid #F82556;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #d91f49;
+}
+
+.search-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #F82556;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.search-btn:hover {
+  background-color: #d91f49;
+}
+
+.clear-btn {
+  padding: 0.75rem 1.5rem;
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.clear-btn:hover {
+  background-color: #5a6268;
+}
+
+.search-error {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.search-result {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #fff;
+  border: 2px solid #F82556;
+  border-radius: 8px;
+}
+
+.search-result h4 {
+  color: #F82556;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
 .customer-table {
   width: 100%;
   border-collapse: collapse;
@@ -25,7 +118,7 @@
 }
 
 .customer-table thead {
-  background-color: #4CAF50;
+  background-color: #F82556;
   color: white;
 }
 
@@ -166,12 +259,12 @@
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: #4CAF50;
+  border-color: #F82556;
 }
 
 .submit-btn {
   padding: 0.75rem 1.5rem;
-  background-color: #4CAF50;
+  background-color: #F82556;
   color: white;
   border: none;
   border-radius: 4px;
@@ -182,7 +275,7 @@
 }
 
 .submit-btn:hover {
-  background-color: #45a049;
+  background-color: #d91f49;
 }
 
 .success-message {

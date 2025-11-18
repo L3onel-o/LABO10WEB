@@ -7,6 +7,11 @@ const CustomerList = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
+  // Estados para búsqueda por código
+  const [searchCode, setSearchCode] = useState('');
+  const [searchResult, setSearchResult] = useState(null);
+  const [searchError, setSearchError] = useState('');
+  
   // Estados para el formulario de ventas
   const [saleAmount, setSaleAmount] = useState('');
   const [customerId, setCustomerId] = useState('');
@@ -29,6 +34,33 @@ const CustomerList = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleSearch = async (e) => {
+    e.preventDefault();
+    setSearchError('');
+    setSearchResult(null);
+
+    if (!searchCode.trim()) {
+      setSearchError('Por favor ingresa un código');
+      return;
+    }
+
+    try {
+      const response = await API.get(`/api/customers/search?code=${searchCode}`);
+      setSearchResult(response.data);
+      setSearchError('');
+    } catch (err) {
+      console.error('Error al buscar cliente:', err);
+      setSearchError(err.response?.data?.message || 'Cliente no encontrado');
+      setSearchResult(null);
+    }
+  };
+
+  const clearSearch = () => {
+    setSearchCode('');
+    setSearchResult(null);
+    setSearchError('');
   };
 
   const handleSaleSubmit = async (e) => {
@@ -67,6 +99,8 @@ const CustomerList = () => {
   return (
     <div className="customer-list-container">
       <h2>Lista de Clientes</h2>
+      
+      {/* Tabla de todos los clientes */}
       <table className="customer-table">
         <thead>
           <tr>
@@ -132,6 +166,54 @@ const CustomerList = () => {
           {saleMessage && <div className="success-message">{saleMessage}</div>}
           {saleError && <div className="error-message">{saleError}</div>}
         </form>
+      </div>
+
+      {/* Formulario de búsqueda por código */}
+      <div className="search-container">
+        <h3>Buscar Cliente por Código</h3>
+        <form onSubmit={handleSearch} className="search-form">
+          <input
+            type="text"
+            value={searchCode}
+            onChange={(e) => setSearchCode(e.target.value)}
+            placeholder="Buscar por código (ej: CUST001)"
+            className="search-input"
+          />
+          <button type="submit" className="search-btn">Buscar</button>
+          {searchResult && (
+            <button type="button" onClick={clearSearch} className="clear-btn">
+              Limpiar
+            </button>
+          )}
+        </form>
+        {searchError && <div className="search-error">{searchError}</div>}
+        
+        {/* Resultado de búsqueda */}
+        {searchResult && (
+          <div className="search-result">
+            <h4>Resultado:</h4>
+            <table className="customer-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Dirección</th>
+                  <th>Teléfono</th>
+                  <th>Código</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>{searchResult.id}</td>
+                  <td>{searchResult.name}</td>
+                  <td>{searchResult.address}</td>
+                  <td>{searchResult.phone}</td>
+                  <td>{searchResult.code}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );

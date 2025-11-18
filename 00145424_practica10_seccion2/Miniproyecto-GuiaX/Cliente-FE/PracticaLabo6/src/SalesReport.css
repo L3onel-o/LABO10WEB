@@ -25,7 +25,7 @@
 }
 
 .report-table thead {
-  background-color: #FF9800;
+  background-color: #832032;
   color: white;
 }
 
@@ -48,7 +48,7 @@
 }
 
 .report-table tbody tr:hover {
-  background-color: #fff3e0;
+  background-color: #f9e6ea;
   transition: background-color 0.2s;
 }
 
